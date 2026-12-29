@@ -3,12 +3,27 @@ import { ModeToggle } from "@/components/ui/mode-toggle";
 import { UserMenuWithSession } from "@/features/auth/components/user-menu";
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
+  const { data: session, isPending } = authClient.useSession();
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <UserMenuWithSession variant="compact"/>
+      <header className="flex w-full justify-end p-4">
+        {!isPending && session?.user ? (
+          <UserMenuWithSession variant="compact" />
+        ) : null}
+        {!isPending && !session?.user ? (
+          <Button
+            nativeButton={false}
+            render={<Link href="/sign-in" />}
+          >
+            Sign in
+          </Button>
+        ) : null}
+      </header>
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <Image
           className="dark:invert"
